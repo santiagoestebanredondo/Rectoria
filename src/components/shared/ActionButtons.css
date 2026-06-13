@@ -1,0 +1,73 @@
+/* ============================================
+   ActionButtons.css
+   src/components/shared/ActionButtons.css
+   ============================================ */
+
+/* ── CONTENEDOR ── */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(8px, 0.6vw, 12px);
+  padding: clamp(8px, 0.8vw, 16px) clamp(6px, 0.6vw, 12px);
+  min-width: clamp(130px, 11vw, 180px);
+}
+
+/* ── BOTÓN BASE ── */
+.action-btn {
+  height: auto;
+  padding: clamp(6px, 0.5vw, 10px) clamp(10px, 1vw, 16px);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: 'Bentham', serif;
+  font-size: clamp(14px, 1.1vw, 22px);
+  font-weight: normal;
+  line-height: 1.2;
+  letter-spacing: var(--letter-wide);
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+.action-btn:active:not(.action-btn--disabled) {
+  transform: scale(0.97);
+}
+
+/* ── VARIANTES ── */
+.action-btn--primary {
+  background: var(--color-secondary);
+  color: var(--color-text-white);
+}
+
+.action-btn--primary:hover:not(.action-btn--disabled) {
+  background: var(--color-secondary-dark);
+}
+
+.action-btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text-white);
+}
+
+.action-btn--secondary:hover:not(.action-btn--disabled) {
+  background: var(--color-secondary-dark);
+}
+
+.action-btn--danger {
+  background: var(--color-danger);
+  color: var(--color-text-white);
+}
+
+.action-btn--danger:hover:not(.action-btn--disabled) {
+  background: var(--color-danger-dark);
+}
+
+/* ── DESACTIVADO ── */
+.action-btn--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

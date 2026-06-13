@@ -1,0 +1,11 @@
+.salon-content {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+}

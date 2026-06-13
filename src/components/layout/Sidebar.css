@@ -1,0 +1,325 @@
+/* ============================================
+   Sidebar.css
+   src/components/layout/Sidebar.css
+============================================ */
+
+/* ============================================
+   SIDEBAR
+============================================ */
+.sidebar {
+  width: clamp(210px, 16vw, 300px);
+  min-width: clamp(210px, 16vw, 300px);
+  background: #efefef;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   MENÚ
+============================================ */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 12px;
+}
+
+.menu-item {
+  border: none;
+  background: transparent;
+  padding: clamp(8px, 0.7vw, 12px) clamp(10px, 1vw, 16px);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.9vw, 14px);
+  font-family: "Bentham", serif;
+  font-size: clamp(15px, 1.2vw, 22px);
+  color: #6b2020;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  text-align: left;
+} 
+
+.menu-item:hover {
+  background: var(--color-primary);
+  color: white;
+}
+
+.menu-item.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.menu-item.active .menu-icon svg {
+  color: white;
+}
+
+/* ============================================
+   ICONOS
+============================================ */
+.menu-icon {
+  width: clamp(18px, 1.6vw, 28px);
+  height: clamp(18px, 1.6vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-icon svg,
+.menu-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.menu-label {
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+/* ============================================
+   USUARIO
+============================================ */
+.sidebar-user {
+  margin-top: auto;
+
+  padding: 24px 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #5a1b1b;
+}
+
+.sidebar-user svg {
+  width: clamp(55px, 5.5vw, 90px);
+  height: clamp(55px, 5.5vw, 90px);
+  color: #7d1616;
+}
+
+.sidebar-user h3 {
+  font-family: "Bentham", serif;
+  font-size: clamp(14px, 1.1vw, 22px);
+  font-weight: normal;
+  text-align: center;
+  color: #6b2020;
+  margin: 0;
+  word-break: break-word;
+}
+
+.titular-label {
+  font-family: "Staatliches", sans-serif;
+  font-size: clamp(17px, 1.3vw, 28px);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 2px;
+  color: #6b2020;
+  display: block;
+  margin-top: 4px;
+}
+
+.sidebar-user p {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #666;
+
+  word-break: break-word;
+}
+
+/* ============================================
+   LOGOUT
+============================================ */
+.logout-button {
+  margin-top: 10px;
+  width: clamp(34px, 2.5vw, 42px);
+  height: clamp(34px, 2.5vw, 42px);
+  border-radius: 10px;
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.logout-button svg {
+  width: clamp(22px, 1.8vw, 28px);
+  height: clamp(22px, 1.8vw, 28px);
+}
+
+/* ============================================
+   LAPTOPS 
+============================================ */
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 240px;
+    min-width: 250px;
+    max-width: 250px;
+  }
+
+  .menu-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .menu-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .sidebar-user svg {
+    width: 75px;
+    height: 75px;
+  }
+
+  .sidebar-user h3 {
+    font-size: 20px;
+  }
+
+  .titular-label {
+    font-size: 24px;
+  }
+}
+
+/* ============================================
+   TABLET GRANDE
+============================================ */
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 220px;
+    min-width: 250px;
+    max-width: 250px;
+  }
+
+  .menu-item {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .menu-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sidebar-user svg {
+    width: 65px;
+    height: 65px;
+  }
+
+  .sidebar-user h3 {
+    font-size: 18px;
+  }
+
+  .titular-label {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ============================================
+   TABLET
+============================================ */
+@media (max-width: 850px) {
+  .sidebar {
+    width: 220px;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .menu-item {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .menu-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sidebar-user {
+    padding: 15px 8px;
+  }
+
+  .sidebar-user svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .sidebar-user h3 {
+    font-size: 15px;
+  }
+
+  .titular-label {
+    font-size: 17px;
+  }
+}
+
+/* ============================================
+   MÓVIL
+============================================ */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .menu-item {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  .sidebar-user {
+    padding: 15px;
+  }
+}
+
+/* ============================================
+   MÓVIL PEQUEÑO
+============================================ */
+@media (max-width: 480px) {
+  .menu-item {
+    flex: 1 1 100%;
+    font-size: 14px;
+  }
+
+  .sidebar-user svg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .sidebar-user h3 {
+    font-size: 13px;
+  }
+
+  .titular-label {
+    font-size: 15px;
+  }
+}

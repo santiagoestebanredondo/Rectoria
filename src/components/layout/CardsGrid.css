@@ -1,0 +1,214 @@
+/* =========================
+   GRID
+========================= */
+.cards-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(300px, 300px)
+    );
+
+    justify-content: center;
+    align-content: center;
+
+    gap: 45px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px;
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+/* =========================
+   CARD
+========================= */
+.dashboard-card {
+    width: 300px;
+    aspect-ratio: 1 / 1;
+
+    background: #fff;
+
+    border-radius: 32px;
+    border: 2px solid #f0f0f0;
+
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    box-shadow: 15px 15px 0 #8E2A25;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 14px 14px 0 #8E2A25;
+    border-color: #e4e4e4;
+}
+
+.dashboard-card h2 {
+    font-family: 'Bentham', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #333;
+    margin: 0 0 15px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* =========================
+   ICONO
+========================= */
+.card-icon {
+    flex: 1;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon img {
+    max-width: 70%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+/* =========================
+   MENSAJES
+========================= */
+.status-message {
+    font-family: 'Bentham', serif;
+    font-size: 28px;
+    color: #666;
+    text-align: center;
+    padding: 2rem;
+}
+
+.status-message--loading {
+    color: #8E2A25;
+    animation: pulse 1.5s infinite;
+}
+
+.status-message--empty {
+    color: #999;
+}
+
+@keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:.4; }
+}
+
+/* =====================================
+   125% ZOOM / PANTALLAS MÁS PEQUEÑAS
+===================================== */
+@media (max-width: 1700px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(260px, 260px)
+        );
+
+        gap: 35px;
+    }
+
+    .dashboard-card {
+        width: 242px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 28px;
+    }
+}
+
+/* =====================================
+   TABLETS GRANDES
+===================================== */
+@media (max-width: 1300px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(220px, 220px)
+        );
+
+        gap: 30px;
+    }
+
+    .dashboard-card {
+        width: 220px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 24px;
+    }
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+@media (max-width: 900px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(180px, 180px)
+        );
+
+        gap: 25px;
+    }
+
+    .dashboard-card {
+        width: 180px;
+
+        border-radius: 24px;
+        box-shadow: 12px 12px 0 #8E2A25;
+    }
+
+    .dashboard-card h2 {
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   MÓVILES
+===================================== */
+@media (max-width: 600px) {
+
+    .cards-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(260px, 260px)
+        );
+
+        gap: 20px;
+    }
+
+    .dashboard-card {
+        width: 260px;
+
+        border-radius: 20px;
+        box-shadow: 8px 8px 0 #8E2A25;
+    }
+
+    .dashboard-card h2 {
+        font-size: 20px;
+    }
+}
